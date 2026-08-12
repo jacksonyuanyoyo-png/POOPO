@@ -79,242 +79,234 @@
       line-height: 1.45;
     }
 
-    /* ---------- Slide 1 : concept ---------- */
-    .concept {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1.15fr);
-      height: 590px;
-      margin-top: 26px;
-      padding: 28px 32px;
-      background:
-        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
-        var(--blue-800);
-      background-size: 32px 32px;
-      box-shadow: 0 16px 40px rgba(0, 52, 78, .14);
-    }
-
-    .zone-title {
-      margin-bottom: 14px;
-      color: rgba(255,255,255,.62);
+    /* ---------- Slide 1 : what is an ontology ---------- */
+    .sec-label {
+      margin: 0 0 12px;
+      color: var(--grey-500);
       font-size: 12px;
       font-weight: 800;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
 
-    .before-zone,
-    .after-zone {
+    .slide-1 .slide-body { display: flex; flex-direction: column; }
+    .slide-1 .sec-label { margin-top: auto; }
+
+    .ladder {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr) 56px minmax(0, 1.1fr);
+      align-items: stretch;
+      height: 400px;
+      margin-bottom: auto;
+    }
+
+    .lv {
       display: flex;
       flex-direction: column;
-      min-width: 0;
-      height: 100%;
+      padding: 28px 30px;
+      border: 1px solid var(--grey-200);
+      border-top: 4px solid var(--grey-300);
+      background: var(--grey-050);
     }
 
-    .silo-board {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .silo-board svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .join-line {
-      fill: none;
-      stroke: rgba(255,180,180,.45);
-      stroke-width: 1.6;
-      stroke-dasharray: 5 8;
-      animation: flow-line 1.6s linear infinite;
-    }
-
-    .silo {
-      position: absolute;
-      width: 46%;
-      padding: 14px 16px;
-      border: 1px solid rgba(255,255,255,.28);
-      background: rgba(0, 20, 32, .45);
+    .lv.l2 { border-top-color: var(--blue-600); background: var(--blue-100); border-color: #cfe4ef; }
+    .lv.l3 {
+      border: none;
+      border-top: 4px solid var(--red);
+      background:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px),
+        var(--blue-800);
+      background-size: 32px 32px;
       color: #fff;
+      box-shadow: 0 20px 44px rgba(0, 52, 78, .3);
     }
 
-    .silo b { display: block; font-size: 15px; }
-    .silo span {
+    .lv-tag {
+      align-self: flex-start;
+      padding: 5px 12px;
+      background: var(--grey-500);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    .lv.l2 .lv-tag { background: var(--blue-600); }
+    .lv.l3 .lv-tag { background: var(--red); }
+
+    .lv b { display: block; margin-top: 44px; font-size: 27px; letter-spacing: -.01em; }
+
+    .lv em {
       display: block;
-      margin-top: 2px;
-      color: rgba(255,255,255,.5);
-      font-size: 10px;
+      margin-top: 6px;
+      font-size: 13px;
+      font-style: normal;
       font-weight: 700;
       letter-spacing: .08em;
       text-transform: uppercase;
+      color: var(--grey-500);
     }
-    .silo em {
-      display: block;
-      margin-top: 7px;
-      color: #ffd0d0;
-      font-size: 12px;
+    .lv.l2 em { color: var(--blue-600); }
+    .lv.l3 em { color: #f2b0ac; }
+
+    .lv p { margin: 14px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--grey-700); }
+    .lv.l3 p { color: rgba(255,255,255,.8); }
+
+    .cap-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 16px; }
+    .cap-chips i {
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-style: normal;
-      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-weight: 700;
     }
-    .silo em i {
+
+    .lv.l1 .cap-chips i { background: #fff; border: 1px solid var(--grey-300); color: var(--grey-700); }
+    .lv.l2 .cap-chips i { background: #fff; border: 1px solid #9cc4da; color: var(--blue-700); }
+    .lv.l3 .cap-chips i { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.38); color: #fff; }
+
+    .lv-arrow,
+    .c-arrow {
+      position: relative;
+      align-self: center;
+      height: 3px;
+      margin: 0 6px;
+      background: repeating-linear-gradient(90deg, var(--grey-300) 0 8px, transparent 8px 14px);
+      animation: flow-arrow 1s linear infinite;
+    }
+
+    .lv-arrow::after,
+    .c-arrow::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 5px solid transparent;
+      border-left: 8px solid var(--grey-300);
+    }
+
+    /* ---------- Slide : chain vs loop ---------- */
+    .vs {
+      display: grid;
+      grid-template-rows: minmax(0, 44fr) minmax(0, 56fr);
+      gap: 18px;
+      height: 592px;
+      margin-top: 24px;
+    }
+
+    .vs-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      padding: 24px 32px;
+    }
+
+    .vs-panel.trad {
+      border: 1px solid #e8dcda;
+      background: linear-gradient(180deg, #fbf8f7, #f4eceb);
+    }
+
+    .vs-panel.onto {
+      background:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+        var(--blue-800);
+      background-size: 32px 32px;
+      box-shadow: 0 20px 44px rgba(0, 52, 78, .26);
+    }
+
+    .vs-panel.onto .sec-label { color: rgba(255,255,255,.65); }
+
+    .vs-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 32px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .chain4 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .c-item {
+      padding: 20px 14px;
+      background: #fff;
+      border: 1px solid var(--grey-200);
+      border-top: 3px solid var(--grey-500);
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(60, 40, 35, .06);
+    }
+
+    .c-item b { display: block; font-size: 17px; color: var(--ink); }
+    .c-item span { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.4; color: var(--grey-500); }
+
+    .loop-note {
+      margin: 0;
+      padding: 16px 18px;
+      border-left: 3px solid var(--red);
+      background: var(--red-soft);
+      color: var(--grey-700);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .loop-note b { display: block; margin-bottom: 4px; color: var(--red); font-size: 14.5px; }
+
+    .loop-note.good {
+      border-left-color: #4cd7a5;
+      background: rgba(22, 131, 95, .32);
+      color: rgba(255,255,255,.78);
+    }
+
+    .loop-note.good b { color: #7ee7c0; }
+
+    .ring { position: relative; height: 100%; min-height: 0; }
+    .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .r-node {
+      position: absolute;
+      width: 216px;
+      padding: 11px 14px;
+      background: rgba(0, 20, 32, .6);
+      border: 1px solid rgba(255,255,255,.4);
       color: #fff;
-      font-style: normal;
+      text-align: center;
     }
 
-    .silo.s1 { left: 0; top: 0; }
-    .silo.s2 { right: 0; top: 0; }
-    .silo.s3 { left: 0; bottom: 0; }
-    .silo.s4 { right: 0; bottom: 0; }
+    .r-node b { display: block; font-size: 15px; }
+    .r-node span { display: block; margin-top: 3px; font-size: 11.5px; color: rgba(255,255,255,.62); line-height: 1.3; }
 
-    .conflict-badge {
+    .r-node.n-top { left: 50%; top: 0; transform: translateX(-50%); }
+    .r-node.n-right { right: 0; top: 50%; transform: translateY(-50%); }
+    .r-node.n-bottom { left: 50%; bottom: 0; transform: translateX(-50%); }
+    .r-node.n-left { left: 0; top: 50%; transform: translateY(-50%); }
+
+    .ring-center {
       position: absolute;
       left: 50%;
       top: 50%;
-      z-index: 2;
-      padding: 9px 14px;
-      background: var(--red);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
+      padding: 10px 16px;
+      background: #fff;
+      color: var(--blue-800);
       text-align: center;
-      white-space: nowrap;
       transform: translate(-50%, -50%);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .3);
     }
 
-    .join-callout {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-left: 3px solid var(--red);
-      background: rgba(183, 47, 42, .22);
-      color: #fff;
-    }
-
-    .join-callout b { display: block; font-size: 13.5px; }
-    .join-callout span {
-      display: block;
-      margin-top: 4px;
-      color: rgba(255,255,255,.7);
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
-    .bridge {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: #fff;
-      text-align: center;
-    }
-
-    .bridge .arrow { color: rgba(255,255,255,.55); font-size: 28px; }
-
-    .bridge .word {
-      writing-mode: vertical-rl;
-      padding: 14px 8px;
-      background: var(--red);
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-
-    .bridge small { color: rgba(255,255,255,.6); font-size: 11px; line-height: 1.35; }
-
-    .graph { position: relative; flex: 1; min-height: 0; }
-
-    .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-    .up-flow {
-      display: flex;
-      justify-content: space-around;
-      height: 14px;
-      margin: 5px 10%;
-      flex: none;
-    }
-
-    .up-flow i {
-      width: 2px;
-      background: repeating-linear-gradient(to top, rgba(255,255,255,.85) 0 5px, transparent 5px 10px);
-      animation: flow-up .9s linear infinite;
-    }
-
-    @keyframes flow-up {
-      to { background-position: 0 -10px; }
-    }
-
-    .map-band {
-      flex: none;
-      padding: 10px 14px;
-      background: var(--red);
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
-    }
-
-    .map-band b {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    .map-band span {
-      display: block;
-      margin-top: 4px;
-      font-size: 11.5px;
-      color: rgba(255,255,255,.92);
-    }
-
-    .source-row {
-      flex: none;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .src {
-      padding: 8px 10px;
-      border: 1px dashed rgba(255,255,255,.45);
-      color: #fff;
-      text-align: center;
-    }
-
-    .src b { display: block; font-size: 12.5px; }
-    .src span {
+    .ring-center b { display: block; font-size: 14px; }
+    .ring-center span {
       display: block;
       margin-top: 2px;
-      color: rgba(255,255,255,.55);
-      font-size: 9.5px;
-      font-weight: 700;
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
       letter-spacing: .06em;
       text-transform: uppercase;
-    }
-
-    .after-callout {
-      flex: none;
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-left: 3px solid #4cd7a5;
-      background: rgba(22, 131, 95, .32);
-      color: #fff;
-    }
-
-    .after-callout b { display: block; font-size: 13.5px; }
-    .after-callout span {
-      display: block;
-      margin-top: 4px;
-      color: rgba(255,255,255,.72);
-      font-size: 12px;
-      line-height: 1.4;
     }
 
     .flow-base path {
@@ -347,84 +339,6 @@
 
     @keyframes flow-arrow {
       to { background-position: 14px 0; }
-    }
-
-    .g-node {
-      position: absolute;
-      width: 210px;
-      padding: 10px 12px;
-      background: rgba(255,255,255,.1);
-      border: 1px solid rgba(255,255,255,.4);
-      color: #fff;
-    }
-
-    .g-node b { font-size: 14.5px; }
-
-    .g-node span {
-      display: block;
-      margin-top: 3px;
-      color: rgba(255,255,255,.62);
-      font-size: 11.5px;
-      line-height: 1.35;
-    }
-
-    .g-node.center {
-      left: 50%;
-      top: 50%;
-      width: 248px;
-      padding: 12px 16px;
-      transform: translate(-50%, -50%);
-      background: #fff;
-      border-color: #fff;
-      color: var(--blue-800);
-      box-shadow: 0 14px 34px rgba(0,0,0,.28);
-      text-align: center;
-    }
-
-    .g-node.center b { font-size: 17px; }
-    .g-node.center span { color: var(--grey-500); font-size: 12px; }
-
-    .prop-chips {
-      display: flex;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 7px;
-    }
-
-    .prop-chips i {
-      padding: 4px 8px;
-      background: var(--blue-100);
-      color: var(--blue-800);
-      font-size: 10.5px;
-      font-style: normal;
-      font-weight: 700;
-    }
-
-    .g-node.center .once {
-      display: block;
-      margin-top: 6px;
-      color: var(--green);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .g1 { left: 0; top: 0; }
-    .g2 { right: 0; top: 0; }
-    .g3 { left: 0; bottom: 0; }
-    .g4 { right: 0; bottom: 0; }
-
-    .edge-label {
-      position: absolute;
-      padding: 3px 8px;
-      background: var(--blue-800);
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      transform: translate(-50%, -50%);
     }
 
     /* ---------- Slides 2 & 3 : before / after ---------- */
@@ -713,14 +627,93 @@
       line-height: 1.35;
     }
 
+    /* ---------- Presentation mode ---------- */
+    html, body { height: 100%; }
+
+    body {
+      display: block;
+      padding: 0;
+      overflow: hidden;
+      background: #10222e;
+    }
+
+    .slide {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      visibility: hidden;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(var(--deck-scale, 1));
+      transform-origin: center;
+      transition: opacity .35s ease;
+    }
+
+    .slide.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .deck-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      background: rgba(1, 66, 99, .92);
+      color: #fff;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      user-select: none;
+    }
+
+    .deck-nav button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      font-size: 19px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .deck-nav button:hover { background: rgba(255,255,255,.16); }
+    .deck-nav button:disabled { opacity: .3; cursor: default; }
+
+    .deck-counter {
+      min-width: 58px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
     @media print {
       @page { size: 16in 9in; margin: 0; }
-      html, body { background: #fff; }
-      body { display: block; padding: 0; }
-      .slide { width: 16in; height: 9in; box-shadow: none; }
+      html, body { background: #fff; height: auto; }
+      body { display: block; padding: 0; overflow: visible; }
+      .slide {
+        position: static;
+        width: 16in;
+        height: 9in;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        box-shadow: none;
+      }
+      .deck-nav { display: none; }
       .flow-dash path { animation: none; stroke-dasharray: none; stroke: rgba(255,255,255,.55); }
       .flow-dot { display: none; }
-      .join-line { animation: none; }
+      .lv-arrow,
+      .c-arrow {
+        animation: none;
+        background: var(--grey-300);
+      }
       .step:not(:last-child)::after,
       .chain-item:not(:last-child)::after,
       .action-btn::after {
@@ -739,100 +732,91 @@
     </header>
 
     <main class="slide-body">
-      <h1>Ontology: one shared language for the client</h1>
-      <p class="subtitle">Client master, accounts, transactions and interactions each live in their own system, with their own IDs and definitions. The ontology maps them once into one semantic layer — aligned automatically, not copied.</p>
+      <h1>What is an ontology?</h1>
+      <p class="subtitle">The third level of modelling: not just objects and relations, but behaviour and constraints — objects, links, actions, permissions and audit in one semantic layer.</p>
 
-      <div class="concept">
-        <section class="before-zone" aria-label="Without ontology">
-          <div class="zone-title">Without ontology — same client, four definitions</div>
-          <div class="silo-board">
-            <svg viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
-              <path class="join-line" d="M90 70 L310 70"/>
-              <path class="join-line" d="M90 210 L310 210"/>
-              <path class="join-line" d="M90 70 L90 210"/>
-              <path class="join-line" d="M310 70 L310 210"/>
-              <path class="join-line" d="M90 70 L310 210"/>
-              <path class="join-line" d="M310 70 L90 210"/>
-            </svg>
-            <div class="silo s1"><b>Salesforce</b><span>Client master</span><em>AccountId: <i>0018Z4A2</i></em><em>Name: <i>“Maple FO”</i></em></div>
-            <div class="silo s2"><b>Snowflake DW</b><span>Finance &amp; performance</span><em>cif_id: <i>88213</i></em><em>client_nm: <i>MAPLE_FAM_OFFICE</i></em></div>
-            <div class="silo s3"><b>N2 / AXIS</b><span>Accounts &amp; transactions</span><em>unitholder_no: <i>UH-4471</i></em><em>regd_name: <i>Maple F.O. Ltd</i></em></div>
-            <div class="silo s4"><b>ConX</b><span>Interactions</span><em>party_ref: <i>P-9920</i></em><em>display: <i>Maple</i></em></div>
-            <div class="conflict-badge">Same client<br>4 IDs · 4 schemas</div>
-          </div>
-          <div class="join-callout">
-            <b>Aligned by hand — ETL, reconciliation, duplicates</b>
-            <span>A cross-system view takes engineers days to weeks, and a JOIN only matches keys — it never says owns, holds, or related to.</span>
-          </div>
-        </section>
+      <div class="sec-label">Three levels of engineering modelling</div>
+      <div class="ladder">
+        <div class="lv l1">
+          <span class="lv-tag">L1 · Object-centric</span>
+          <b>Excel / SQL tables</b>
+          <em>Entities, fields, attributes</em>
+          <p>Describes what things are — rows, columns and keys. Each application owns its own definitions.</p>
+          <div class="cap-chips"><i>Entities</i><i>Fields</i><i>Attributes</i></div>
+        </div>
+        <div class="lv-arrow" aria-hidden="true"></div>
+        <div class="lv l2">
+          <span class="lv-tag">L2 · Objects + relations</span>
+          <b>LLM Wiki / Knowledge graph</b>
+          <em>Relationships and paths</em>
+          <p>Adds how things connect — complex relationships and traversable paths, without JOIN-by-JOIN derivation.</p>
+          <div class="cap-chips"><i>Relationships</i><i>Paths</i></div>
+        </div>
+        <div class="lv-arrow" aria-hidden="true"></div>
+        <div class="lv l3">
+          <span class="lv-tag">L3 · Relations + behaviour + constraints</span>
+          <b>Palantir Ontology</b>
+          <em>The semantic layer</em>
+          <p>Adds what can change, by whom, under what rules — every change permissioned and traceable, defined once for the whole platform.</p>
+          <div class="cap-chips"><i>Objects</i><i>Links</i><i>Actions</i><i>Permissions</i><i>Audit</i></div>
+        </div>
+      </div>
+    </main>
+  </section>
 
-        <div class="bridge" aria-hidden="true">
-          <span class="arrow">→</span>
-          <span class="word">Ontology</span>
-          <small>Shared<br>language</small>
+  <!-- ============ SLIDE : CHAIN VS LOOP ============ -->
+  <section class="slide slide-loop" aria-label="Slide — Traditional chain versus the ontology loop">
+    <header class="topbar">
+      <img class="brand-logo" src="fidelity-logo.svg" alt="Fidelity International">
+    </header>
+
+    <main class="slide-body">
+      <h1>From a one-way chain to a closed loop</h1>
+      <p class="subtitle">Traditional stacks wire database → application → logic → operation, once per application. The ontology strings objects, relations, logic and Action into a single auditable, write-back loop.</p>
+
+      <div class="vs">
+        <div class="vs-panel trad">
+          <div class="sec-label">Traditional — a chain rebuilt per application</div>
+          <div class="vs-body">
+            <div class="chain4">
+              <div class="c-item"><b>Database</b><span>Tables and keys</span></div>
+              <div class="c-arrow" aria-hidden="true"></div>
+              <div class="c-item"><b>Application</b><span>Screens and services</span></div>
+              <div class="c-arrow" aria-hidden="true"></div>
+              <div class="c-item"><b>Logic</b><span>Rules in app code and ETL</span></div>
+              <div class="c-arrow" aria-hidden="true"></div>
+              <div class="c-item"><b>Operation</b><span>Changes with no shared trace</span></div>
+            </div>
+            <p class="loop-note"><b>Rebuilt for every application</b> Each app re-implements “who can change what” — logic and permissions scattered, no shared audit trail.</p>
+          </div>
         </div>
 
-        <section class="after-zone" aria-label="With ontology">
-          <div class="zone-title">With ontology — mapped once, aligned automatically</div>
-          <div class="graph">
-            <svg viewBox="0 0 860 300" preserveAspectRatio="none" aria-hidden="true">
-              <g class="flow-base">
-                <path d="M430 150 L150 60"/>
-                <path d="M430 150 L710 60"/>
-                <path d="M430 150 L150 245"/>
-                <path d="M430 150 L710 245"/>
-              </g>
-              <g class="flow-dash">
-                <path d="M150 60 L430 150"/>
-                <path d="M710 60 L430 150"/>
-                <path d="M150 245 L430 150"/>
-                <path d="M710 245 L430 150"/>
-              </g>
-              <circle class="flow-dot" r="4.5">
-                <animateMotion dur="2.4s" repeatCount="indefinite" path="M150 60 L430 150"/>
-              </circle>
-              <circle class="flow-dot" r="4.5">
-                <animateMotion dur="2.4s" begin="-.6s" repeatCount="indefinite" path="M710 60 L430 150"/>
-              </circle>
-              <circle class="flow-dot" r="4.5">
-                <animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M150 245 L430 150"/>
-              </circle>
-              <circle class="flow-dot" r="4.5">
-                <animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" path="M710 245 L430 150"/>
-              </circle>
-            </svg>
-            <div class="g-node center">
-              <b>Client Object</b>
-              <span>Maple Family Office</span>
-              <div class="prop-chips"><i>ID</i><i>Name</i><i>Tier</i><i>Risk</i></div>
-              <span class="once">Defined once, for everyone</span>
+        <div class="vs-panel onto">
+          <div class="sec-label">Ontology — one auditable, write-back loop</div>
+          <div class="vs-body">
+            <div class="ring">
+              <svg viewBox="0 0 720 250" preserveAspectRatio="none" aria-hidden="true">
+                <g class="flow-base"><path d="M360 30 A265 95 0 1 1 359.9 30"/></g>
+                <g class="flow-dash"><path d="M360 30 A265 95 0 1 1 359.9 30"/></g>
+                <circle class="flow-dot" r="4.5">
+                  <animateMotion dur="6s" repeatCount="indefinite" path="M360 30 A265 95 0 1 1 359.9 30"/>
+                </circle>
+                <circle class="flow-dot" r="4.5">
+                  <animateMotion dur="6s" begin="-2s" repeatCount="indefinite" path="M360 30 A265 95 0 1 1 359.9 30"/>
+                </circle>
+                <circle class="flow-dot" r="4.5">
+                  <animateMotion dur="6s" begin="-4s" repeatCount="indefinite" path="M360 30 A265 95 0 1 1 359.9 30"/>
+                </circle>
+              </svg>
+              <div class="r-node n-top"><b>1 · Objects &amp; links</b><span>Shared business entities</span></div>
+              <div class="r-node n-right"><b>2 · Logic</b><span>Functions &amp; rules on the model</span></div>
+              <div class="r-node n-bottom"><b>3 · Actions</b><span>Permissions built in</span></div>
+              <div class="r-node n-left"><b>4 · Write-back &amp; audit</b><span>Every change leaves a trace</span></div>
+              <div class="ring-center"><b>One semantic layer</b><span>Auditable · write-back</span></div>
             </div>
-            <div class="g-node g1"><b>Accounts &amp; holdings</b><span>Positions across all entities</span></div>
-            <div class="g-node g2"><b>Transactions &amp; orders</b><span>Trades and in-flight orders</span></div>
-            <div class="g-node g3"><b>Interactions</b><span>Calls, emails, documents</span></div>
-            <div class="g-node g4"><b>Household &amp; advisers</b><span>Family, beneficiaries, advisers</span></div>
-            <div class="edge-label" style="left: 25%; top: 29%;">owns</div>
-            <div class="edge-label" style="left: 75%; top: 29%;">transacts</div>
-            <div class="edge-label" style="left: 25%; top: 72%;">engages in</div>
-            <div class="edge-label" style="left: 75%; top: 72%;">related to</div>
+            <p class="loop-note good"><b>Defined once, shared by all</b> Objects, relations, logic and Action run in one loop — every change is permissioned, audited and written back to the shared model.</p>
           </div>
-          <div class="up-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="map-band">
-            <b>Ontology mapping — data stays in place</b>
-            <span>Unified client ID · standardised field semantics · relationships modelled explicitly</span>
-          </div>
-          <div class="up-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="source-row">
-            <div class="src"><b>Salesforce</b><span>Client master</span></div>
-            <div class="src"><b>Snowflake DW</b><span>Finance &amp; perf.</span></div>
-            <div class="src"><b>N2 / AXIS</b><span>Accounts &amp; txns</span></div>
-            <div class="src"><b>ConX</b><span>Interactions</span></div>
-          </div>
-          <div class="after-callout">
-            <b>One query, the full client view</b>
-            <span>Holdings, activity and relationships answered in one pass — a new need extends the model, not the pipelines.</span>
-          </div>
-        </section>
+        </div>
       </div>
     </main>
   </section>
@@ -1001,5 +985,62 @@
       </div>
     </main>
   </section>
+
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <button type="button" id="deck-prev" aria-label="Previous slide">&#8249;</button>
+    <span class="deck-counter" id="deck-counter">1 / 1</span>
+    <button type="button" id="deck-next" aria-label="Next slide">&#8250;</button>
+  </nav>
+
+  <script>
+    (function () {
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var counter = document.getElementById('deck-counter');
+      var prevBtn = document.getElementById('deck-prev');
+      var nextBtn = document.getElementById('deck-next');
+      var current = 0;
+
+      function fit() {
+        var scale = Math.min((window.innerWidth - 48) / 1600, (window.innerHeight - 90) / 900);
+        document.documentElement.style.setProperty('--deck-scale', String(Math.min(scale, 1.25)));
+      }
+
+      function go(n) {
+        current = Math.max(0, Math.min(slides.length - 1, n));
+        slides.forEach(function (slide, k) {
+          slide.classList.toggle('active', k === current);
+        });
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+        if (history.replaceState) history.replaceState(null, '', '#' + (current + 1));
+      }
+
+      prevBtn.addEventListener('click', function () { go(current - 1); });
+      nextBtn.addEventListener('click', function () { go(current + 1); });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault();
+          go(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          go(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          go(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          go(slides.length - 1);
+        }
+      });
+
+      window.addEventListener('resize', fit);
+
+      fit();
+      var fromHash = parseInt(location.hash.slice(1), 10);
+      go(isNaN(fromHash) ? 0 : fromHash - 1);
+    })();
+  </script>
 </body>
 </html>
