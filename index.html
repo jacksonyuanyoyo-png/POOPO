@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Service Ontology</title>
+  <style>
+    :root {
+      --blue-800: #014263;
+      --blue-700: #00527c;
+      --blue-600: #026fad;
+      --blue-100: #e8f3f8;
+      --red: #b72f2a;
+      --red-soft: #f7e9e8;
+      --green: #16835f;
+      --green-soft: #e6f5ef;
+      --ink: #20242b;
+      --grey-700: #313740;
+      --grey-500: #6b7480;
+      --grey-300: #b9bdc4;
+      --grey-200: #dcdee1;
+      --grey-100: #eeeff0;
+      --grey-050: #f7f8f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #dfe3e6;
+      color: var(--ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 32px;
+    }
+
+    .slide {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(20, 35, 45, .16);
+      page-break-after: always;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      padding: 0 64px;
+      border-bottom: 1px solid var(--grey-200);
+    }
+
+    .brand-logo { display: block; height: 34px; width: auto; }
+
+    .slide-body { height: calc(100% - 76px); padding: 40px 64px; }
+
+    h1 {
+      margin: 0;
+      color: var(--blue-800);
+      font-size: 44px;
+      line-height: 1.1;
+      letter-spacing: -.025em;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      max-width: 1180px;
+      color: var(--grey-500);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    /* ---------- Slide 1 : concept ---------- */
+    .concept {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1.15fr);
+      height: 590px;
+      margin-top: 26px;
+      padding: 28px 32px;
+      background:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px),
+        var(--blue-800);
+      background-size: 32px 32px;
+      box-shadow: 0 16px 40px rgba(0, 52, 78, .14);
+    }
+
+    .zone-title {
+      margin-bottom: 14px;
+      color: rgba(255,255,255,.62);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .before-zone,
+    .after-zone {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .silo-board {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .silo-board svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .join-line {
+      fill: none;
+      stroke: rgba(255,180,180,.45);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 8;
+      animation: flow-line 1.6s linear infinite;
+    }
+
+    .silo {
+      position: absolute;
+      width: 46%;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(0, 20, 32, .45);
+      color: #fff;
+    }
+
+    .silo b { display: block; font-size: 15px; }
+    .silo span {
+      display: block;
+      margin-top: 2px;
+      color: rgba(255,255,255,.5);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .silo em {
+      display: block;
+      margin-top: 7px;
+      color: #ffd0d0;
+      font-size: 12px;
+      font-style: normal;
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+    }
+    .silo em i {
+      color: #fff;
+      font-style: normal;
+    }
+
+    .silo.s1 { left: 0; top: 0; }
+    .silo.s2 { right: 0; top: 0; }
+    .silo.s3 { left: 0; bottom: 0; }
+    .silo.s4 { right: 0; bottom: 0; }
+
+    .conflict-badge {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 2;
+      padding: 9px 14px;
+      background: var(--red);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-align: center;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+    }
+
+    .join-callout {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--red);
+      background: rgba(183, 47, 42, .22);
+      color: #fff;
+    }
+
+    .join-callout b { display: block; font-size: 13.5px; }
+    .join-callout span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .bridge .arrow { color: rgba(255,255,255,.55); font-size: 28px; }
+
+    .bridge .word {
+      writing-mode: vertical-rl;
+      padding: 14px 8px;
+      background: var(--red);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .bridge small { color: rgba(255,255,255,.6); font-size: 11px; line-height: 1.35; }
+
+    .graph { position: relative; flex: 1; min-height: 0; }
+
+    .graph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .up-flow {
+      display: flex;
+      justify-content: space-around;
+      height: 14px;
+      margin: 5px 10%;
+      flex: none;
+    }
+
+    .up-flow i {
+      width: 2px;
+      background: repeating-linear-gradient(to top, rgba(255,255,255,.85) 0 5px, transparent 5px 10px);
+      animation: flow-up .9s linear infinite;
+    }
+
+    @keyframes flow-up {
+      to { background-position: 0 -10px; }
+    }
+
+    .map-band {
+      flex: none;
+      padding: 10px 14px;
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .3);
+    }
+
+    .map-band b {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .map-band span {
+      display: block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: rgba(255,255,255,.92);
+    }
+
+    .source-row {
+      flex: none;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .src {
+      padding: 8px 10px;
+      border: 1px dashed rgba(255,255,255,.45);
+      color: #fff;
+      text-align: center;
+    }
+
+    .src b { display: block; font-size: 12.5px; }
+    .src span {
+      display: block;
+      margin-top: 2px;
+      color: rgba(255,255,255,.55);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .after-callout {
+      flex: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-left: 3px solid #4cd7a5;
+      background: rgba(22, 131, 95, .32);
+      color: #fff;
+    }
+
+    .after-callout b { display: block; font-size: 13.5px; }
+    .after-callout span {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .flow-base path {
+      fill: none;
+      stroke: rgba(255,255,255,.22);
+      stroke-width: 2;
+    }
+
+    .flow-dash path {
+      fill: none;
+      stroke: rgba(255,255,255,.85);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 10 18;
+      animation: flow-line 1.4s linear infinite;
+    }
+
+    .flow-dash path:nth-child(2) { animation-delay: -.35s; }
+    .flow-dash path:nth-child(3) { animation-delay: -.7s; }
+    .flow-dash path:nth-child(4) { animation-delay: -1.05s; }
+
+    .flow-dot {
+      fill: #fff;
+      filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
+    }
+
+    @keyframes flow-line {
+      to { stroke-dashoffset: -28; }
+    }
+
+    @keyframes flow-arrow {
+      to { background-position: 14px 0; }
+    }
+
+    .g-node {
+      position: absolute;
+      width: 210px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.4);
+      color: #fff;
+    }
+
+    .g-node b { font-size: 14.5px; }
+
+    .g-node span {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255,255,255,.62);
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .g-node.center {
+      left: 50%;
+      top: 50%;
+      width: 248px;
+      padding: 12px 16px;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      border-color: #fff;
+      color: var(--blue-800);
+      box-shadow: 0 14px 34px rgba(0,0,0,.28);
+      text-align: center;
+    }
+
+    .g-node.center b { font-size: 17px; }
+    .g-node.center span { color: var(--grey-500); font-size: 12px; }
+
+    .prop-chips {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .prop-chips i {
+      padding: 4px 8px;
+      background: var(--blue-100);
+      color: var(--blue-800);
+      font-size: 10.5px;
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .g-node.center .once {
+      display: block;
+      margin-top: 6px;
+      color: var(--green);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .g1 { left: 0; top: 0; }
+    .g2 { right: 0; top: 0; }
+    .g3 { left: 0; bottom: 0; }
+    .g4 { right: 0; bottom: 0; }
+
+    .edge-label {
+      position: absolute;
+      padding: 3px 8px;
+      background: var(--blue-800);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ---------- Slides 2 & 3 : before / after ---------- */
+    .comparison { display: grid; gap: 16px; margin-top: 20px; }
+
+    .slide-2 .comparison { grid-template-rows: minmax(0, 46fr) minmax(0, 54fr); height: 598px; }
+    .slide-3 .comparison { grid-template-rows: minmax(0, 43fr) minmax(0, 57fr); height: 598px; }
+
+    .flow-section {
+      display: grid;
+      grid-template-columns: 214px minmax(0, 1fr);
+      min-height: 0;
+      border: 1px solid var(--grey-200);
+      background: var(--grey-050);
+    }
+
+    .flow-section.after {
+      border-color: #b7ddd0;
+      background: #f6fbf8;
+      box-shadow: 0 8px 24px rgba(22, 131, 95, .1);
+    }
+
+    .flow-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 22px;
+      background: var(--grey-700);
+      color: #fff;
+    }
+
+    .after .flow-label { background: var(--blue-800); }
+
+    .flow-label .state {
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      opacity: .7;
+    }
+
+    .flow-label h2 { margin: 0; font-size: 23px; line-height: 1.18; }
+
+    .flow-label p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.7);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .flow-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 18px 24px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .step {
+      position: relative;
+      min-width: 0;
+      padding: 15px 16px;
+      border-top: 4px solid var(--grey-500);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(32, 36, 43, .08);
+    }
+
+    .step:not(:last-child)::after,
+    .chain-item:not(:last-child)::after,
+    .action-btn::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background-image: linear-gradient(90deg, currentColor 0 6px, transparent 6px 14px);
+      background-size: 14px 2px;
+      background-repeat: repeat-x;
+      animation: flow-arrow .8s linear infinite;
+    }
+
+    .step:not(:last-child)::before,
+    .chain-item:not(:last-child)::before,
+    .action-btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid currentColor;
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .step:not(:last-child)::after {
+      right: -22px;
+      width: 22px;
+      color: var(--grey-300);
+    }
+
+    .step:not(:last-child)::before {
+      right: -26px;
+      color: var(--grey-300);
+    }
+
+    .step h3 {
+      margin: 0;
+      color: var(--grey-700);
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .step p {
+      margin: 6px 0 0;
+      color: var(--grey-500);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .step-time {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 8px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .after .step { border-top-color: var(--green); box-shadow: 0 4px 14px rgba(22, 131, 95, .12); }
+    .after .step:not(:last-child)::after,
+    .after .step:not(:last-child)::before { color: var(--green); }
+    .after .step h3 { color: var(--blue-800); }
+    .step-time.gain { background: var(--green-soft); color: var(--green); }
+
+    .flow-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .result-tags { display: flex; gap: 8px; }
+
+    .result-tag {
+      padding: 6px 10px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .result-metric {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .after .result-metric { color: var(--green); }
+
+    .callout {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--green);
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(22, 131, 95, .1);
+    }
+
+    .callout .tag {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      background: var(--green);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .callout p { margin: 0; color: var(--grey-700); font-size: 13px; }
+    .callout b { color: var(--blue-800); }
+
+    /* ---------- Slide 3 : action chain ---------- */
+    .action-row {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 30px;
+      align-items: center;
+    }
+
+    .action-btn {
+      position: relative;
+      padding: 18px 20px;
+      background: var(--blue-800);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(1, 66, 99, .28);
+    }
+
+    .action-btn::after {
+      right: -30px;
+      width: 30px;
+      color: var(--green);
+    }
+
+    .action-btn::before {
+      right: -34px;
+      color: var(--green);
+    }
+
+    .action-btn .kicker {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,.6);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .action-btn b { font-size: 18px; line-height: 1.25; }
+
+    .action-btn .click {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 10px;
+      background: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+
+    .chain-item {
+      position: relative;
+      padding: 14px 12px;
+      border-top: 4px solid var(--green);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(22, 131, 95, .12);
+      text-align: center;
+    }
+
+    .chain-item:not(:last-child)::after {
+      right: -20px;
+      width: 20px;
+      color: var(--green);
+    }
+
+    .chain-item:not(:last-child)::before {
+      right: -24px;
+      color: var(--green);
+    }
+
+    .chain-item.review {
+      border-top-color: var(--red);
+      box-shadow: 0 4px 12px rgba(183, 47, 42, .12);
+    }
+
+    .chain-item.review b { color: var(--red); }
+
+    .chain-item.review::after,
+    .chain-item.review::before { color: var(--red); }
+
+    .chain-item b { display: block; color: var(--blue-800); font-size: 13.5px; line-height: 1.3; }
+
+    .chain-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--grey-500);
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      html, body { background: #fff; }
+      body { display: block; padding: 0; }
+      .slide { width: 16in; height: 9in; box-shadow: none; }
+      .flow-dash path { animation: none; stroke-dasharray: none; stroke: rgba(255,255,255,.55); }
+      .flow-dot { display: none; }
+      .join-line { animation: none; }
+      .step:not(:last-child)::after,
+      .chain-item:not(:last-child)::after,
+      .action-btn::after {
+        animation: none;
+        background-image: none;
+        background: currentColor;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============ SLIDE 1 ============ -->
+  <section class="slide slide-1" aria-label="Slide 1 — What an ontology is and why it matters">
+    <header class="topbar">
+      <img class="brand-logo" src="fidelity-logo.svg" alt="Fidelity International">
+    </header>
+
+    <main class="slide-body">
+      <h1>Ontology: one shared language for the client</h1>
+      <p class="subtitle">Client master, accounts, transactions and interactions each live in their own system, with their own IDs and definitions. The ontology maps them once into one semantic layer — aligned automatically, not copied.</p>
+
+      <div class="concept">
+        <section class="before-zone" aria-label="Without ontology">
+          <div class="zone-title">Without ontology — same client, four definitions</div>
+          <div class="silo-board">
+            <svg viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+              <path class="join-line" d="M90 70 L310 70"/>
+              <path class="join-line" d="M90 210 L310 210"/>
+              <path class="join-line" d="M90 70 L90 210"/>
+              <path class="join-line" d="M310 70 L310 210"/>
+              <path class="join-line" d="M90 70 L310 210"/>
+              <path class="join-line" d="M310 70 L90 210"/>
+            </svg>
+            <div class="silo s1"><b>Salesforce</b><span>Client master</span><em>AccountId: <i>0018Z4A2</i></em><em>Name: <i>“Maple FO”</i></em></div>
+            <div class="silo s2"><b>Snowflake DW</b><span>Finance &amp; performance</span><em>cif_id: <i>88213</i></em><em>client_nm: <i>MAPLE_FAM_OFFICE</i></em></div>
+            <div class="silo s3"><b>N2 / AXIS</b><span>Accounts &amp; transactions</span><em>unitholder_no: <i>UH-4471</i></em><em>regd_name: <i>Maple F.O. Ltd</i></em></div>
+            <div class="silo s4"><b>ConX</b><span>Interactions</span><em>party_ref: <i>P-9920</i></em><em>display: <i>Maple</i></em></div>
+            <div class="conflict-badge">Same client<br>4 IDs · 4 schemas</div>
+          </div>
+          <div class="join-callout">
+            <b>Aligned by hand — ETL, reconciliation, duplicates</b>
+            <span>A cross-system view takes engineers days to weeks, and a JOIN only matches keys — it never says owns, holds, or related to.</span>
+          </div>
+        </section>
+
+        <div class="bridge" aria-hidden="true">
+          <span class="arrow">→</span>
+          <span class="word">Ontology</span>
+          <small>Shared<br>language</small>
+        </div>
+
+        <section class="after-zone" aria-label="With ontology">
+          <div class="zone-title">With ontology — mapped once, aligned automatically</div>
+          <div class="graph">
+            <svg viewBox="0 0 860 300" preserveAspectRatio="none" aria-hidden="true">
+              <g class="flow-base">
+                <path d="M430 150 L150 60"/>
+                <path d="M430 150 L710 60"/>
+                <path d="M430 150 L150 245"/>
+                <path d="M430 150 L710 245"/>
+              </g>
+              <g class="flow-dash">
+                <path d="M150 60 L430 150"/>
+                <path d="M710 60 L430 150"/>
+                <path d="M150 245 L430 150"/>
+                <path d="M710 245 L430 150"/>
+              </g>
+              <circle class="flow-dot" r="4.5">
+                <animateMotion dur="2.4s" repeatCount="indefinite" path="M150 60 L430 150"/>
+              </circle>
+              <circle class="flow-dot" r="4.5">
+                <animateMotion dur="2.4s" begin="-.6s" repeatCount="indefinite" path="M710 60 L430 150"/>
+              </circle>
+              <circle class="flow-dot" r="4.5">
+                <animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M150 245 L430 150"/>
+              </circle>
+              <circle class="flow-dot" r="4.5">
+                <animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" path="M710 245 L430 150"/>
+              </circle>
+            </svg>
+            <div class="g-node center">
+              <b>Client Object</b>
+              <span>Maple Family Office</span>
+              <div class="prop-chips"><i>ID</i><i>Name</i><i>Tier</i><i>Risk</i></div>
+              <span class="once">Defined once, for everyone</span>
+            </div>
+            <div class="g-node g1"><b>Accounts &amp; holdings</b><span>Positions across all entities</span></div>
+            <div class="g-node g2"><b>Transactions &amp; orders</b><span>Trades and in-flight orders</span></div>
+            <div class="g-node g3"><b>Interactions</b><span>Calls, emails, documents</span></div>
+            <div class="g-node g4"><b>Household &amp; advisers</b><span>Family, beneficiaries, advisers</span></div>
+            <div class="edge-label" style="left: 25%; top: 29%;">owns</div>
+            <div class="edge-label" style="left: 75%; top: 29%;">transacts</div>
+            <div class="edge-label" style="left: 25%; top: 72%;">engages in</div>
+            <div class="edge-label" style="left: 75%; top: 72%;">related to</div>
+          </div>
+          <div class="up-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="map-band">
+            <b>Ontology mapping — data stays in place</b>
+            <span>Unified client ID · standardised field semantics · relationships modelled explicitly</span>
+          </div>
+          <div class="up-flow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="source-row">
+            <div class="src"><b>Salesforce</b><span>Client master</span></div>
+            <div class="src"><b>Snowflake DW</b><span>Finance &amp; perf.</span></div>
+            <div class="src"><b>N2 / AXIS</b><span>Accounts &amp; txns</span></div>
+            <div class="src"><b>ConX</b><span>Interactions</span></div>
+          </div>
+          <div class="after-callout">
+            <b>One query, the full client view</b>
+            <span>Holdings, activity and relationships answered in one pass — a new need extends the model, not the pipelines.</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ SLIDE 2 ============ -->
+  <section class="slide slide-2" aria-label="Slide 2 — Scenario one, the 360 degree client view">
+    <header class="topbar">
+      <img class="brand-logo" src="fidelity-logo.svg" alt="Fidelity International">
+    </header>
+
+    <main class="slide-body">
+      <h1>A high-net-worth client question answered on the call</h1>
+      <p class="subtitle">“How did our three group companies perform with you over the last three months — and where has last week’s large redemption got to?”</p>
+
+      <div class="comparison">
+        <section class="flow-section before" aria-label="Before ontology">
+          <div class="flow-label">
+            <div class="state">BEFORE</div>
+            <h2>Hang up<br>and chase</h2>
+            <p>The answer is reconciled by hand, department by department.</p>
+          </div>
+          <div class="flow-content">
+            <div class="flow">
+              <article class="step">
+                <h3>Client asks a group-level question</h3>
+                <p>Three legal entities plus one large in-flight redemption</p>
+              </article>
+              <article class="step">
+                <h3>The call is put on hold</h3>
+                <p>No single place shows the group, only account by account</p>
+                <span class="step-time">Call ends unresolved</span>
+              </article>
+              <article class="step">
+                <h3>Chase Finance, TA and Operations</h3>
+                <p>Manual reconciliation over email and phone</p>
+                <span class="step-time">Work is handed off</span>
+              </article>
+              <article class="step">
+                <h3>Call the client back</h3>
+                <p>Partial answer, and no visibility on the redemption</p>
+                <span class="step-time">Call-back required</span>
+              </article>
+            </div>
+            <div class="flow-result">
+              <div class="result-tags">
+                <span class="result-tag">3 teams pulled in</span>
+                <span class="result-tag">Manual reconciliation</span>
+                <span class="result-tag">No order visibility</span>
+              </div>
+              <div class="result-metric">Answer assembled after the call</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-section after" aria-label="After ontology">
+          <div class="flow-label">
+            <div class="state">AFTER</div>
+            <h2>One client graph<br>on screen</h2>
+            <p>Parent client → sub-entities → accounts → holdings &amp; orders, already connected.</p>
+          </div>
+          <div class="flow-content">
+            <div class="flow">
+              <article class="step">
+                <h3>The client object opens with the call</h3>
+                <p>Group structure and all three entities already linked</p>
+                <span class="step-time gain">No searching</span>
+              </article>
+              <article class="step">
+                <h3>Holdings aggregate live</h3>
+                <p>Quarterly return across the whole group, not a static Excel</p>
+                <span class="step-time gain">Real time</span>
+              </article>
+              <article class="step">
+                <h3>The redemption is located</h3>
+                <p>Exact stage, owner and expected completion date</p>
+                <span class="step-time gain">One glance</span>
+              </article>
+              <article class="step">
+                <h3>A precise answer, while still on the call</h3>
+                <p>Professional, specific, and no call-back needed</p>
+                <span class="step-time gain">On the call</span>
+              </article>
+            </div>
+            <div class="callout">
+              <span class="tag">On screen</span>
+              <p>Redemption CAD 12m — stage: <b>AML review</b> · reviewer: <b>L. Chen, Compliance</b> · expected clearance: <b>tomorrow 14:00</b></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ SLIDE 3 ============ -->
+  <section class="slide slide-3" aria-label="Slide 3 — Scenario two, executable actions">
+    <header class="topbar">
+      <img class="brand-logo" src="fidelity-logo.svg" alt="Fidelity International">
+    </header>
+
+    <main class="slide-body">
+      <h1>A governed request</h1>
+      <p class="subtitle">A high-net-worth client asks for a custom quarterly report or a change in reporting frequency. The ontology prepares the pack and routes it for review. Compliance still signs off before anything is sent.</p>
+
+      <div class="comparison">
+        <section class="flow-section before" aria-label="Before ontology">
+          <div class="flow-label">
+            <div class="state">BEFORE</div>
+            <h2>Logged,<br>then chased</h2>
+            <p>The request is copied across systems. Review still happens — but the path to it is manual.</p>
+          </div>
+          <div class="flow-content">
+            <div class="flow">
+              <article class="step">
+                <h3>Client requests a report change</h3>
+                <p>Custom quarterly pack, or a different reporting frequency</p>
+              </article>
+              <article class="step">
+                <h3>Request is logged by hand</h3>
+                <p>Forms and emails started from a partial client picture</p>
+              </article>
+              <article class="step">
+                <h3>Data is re-keyed across systems</h3>
+                <p>Holdings, preferences and history copied between platforms</p>
+                <span class="step-time">Easy to miss a control</span>
+              </article>
+              <article class="step">
+                <h3>Review is hard to track</h3>
+                <p>Status lives in inboxes, not on the client record</p>
+                <span class="step-time">Weak audit trail</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-section after" aria-label="After ontology">
+          <div class="flow-label">
+            <div class="state">AFTER</div>
+            <h2>One request,<br>with review</h2>
+            <p>Action Types carry permissions and a required human review. Nothing is sent until Compliance approves.</p>
+          </div>
+          <div class="flow-content">
+            <div class="action-row">
+              <div class="action-btn">
+                <span class="kicker">Action type</span>
+                <b>Prepare custom quarterly report</b>
+                <span class="click">Start request</span>
+              </div>
+              <div class="chain">
+                <div class="chain-item"><b>Pack assembled</b><span>From the client’s live holdings and agreed format</span></div>
+                <div class="chain-item"><b>Permissions checked</b><span>Only authorised roles can start this request</span></div>
+                <div class="chain-item review"><b>Compliance review</b><span>A person signs off before anything is sent</span></div>
+                <div class="chain-item"><b>Sent after approval</b><span>Only once the review is complete</span></div>
+                <div class="chain-item"><b>Written back</b><span>Request, reviewer and outcome on the client record</span></div>
+              </div>
+            </div>
+            <div class="flow-result">
+              <div class="result-tags">
+                <span class="result-tag" style="background:var(--green-soft);color:var(--green)">Permissions enforced</span>
+                <span class="result-tag" style="background:var(--red-soft);color:var(--red)">Human review required</span>
+                <span class="result-tag" style="background:var(--green-soft);color:var(--green)">Full audit trail</span>
+              </div>
+              <div class="result-metric">Controls stay. Re-keying goes.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+</body>
+</html>
